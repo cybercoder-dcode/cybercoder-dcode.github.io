@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puzzle Input</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background-color: #f4f4f4;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .input-container {
+      display: flex;
+      gap: 10px;
+    }
+
+    input {
+      width: 50px;
+      height: 50px;
+      text-align: center;
+      font-size: 24px;
+      border: 2px solid #333;
+      border-radius: 5px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Enter the 5-letter Code</h1>
+  <div class="input-container">
+    <input type="text" maxlength="1" id="box1">
+    <input type="text" maxlength="1" id="box2">
+    <input type="text" maxlength="1" id="box3">
+    <input type="text" maxlength="1" id="box4">
+    <input type="text" maxlength="1" id="box5">
+  </div>
+  <button onclick="checkCode()">Submit</button>
+  <div id="message"></div>
+
+  <script>
+    const correctCode = "ABCDE"; // Replace with your actual code
+
+    function checkCode() {
+      const code = [
+        document.getElementById('box1').value.toUpperCase(),
+        document.getElementById('box2').value.toUpperCase(),
+        document.getElementById('box3').value.toUpperCase(),
+        document.getElementById('box4').value.toUpperCase(),
+        document.getElementById('box5').value.toUpperCase()
+      ].join('');
+
+      const message = document.getElementById('message');
+      if(code === correctCode) {
+        message.style.color = 'green';
+        message.textContent = "Correct! 🎉";
+      } else {
+        message.style.color = 'red';
+        message.textContent = "Incorrect, try again.";
+      }
+    }
+  </script>
+</body>
+</html>
